@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<!-- Replace sample hostname with the actual Netlify hostname before launch. -->
+<url><loc>https://YOUR-NETLIFY-SITE.netlify.app/</loc></url>
+<url><loc>https://YOUR-NETLIFY-SITE.netlify.app/about</loc></url>
+<url><loc>https://YOUR-NETLIFY-SITE.netlify.app/culture</loc></url>
+<url><loc>https://YOUR-NETLIFY-SITE.netlify.app/leadership</loc></url>
+<url><loc>https://YOUR-NETLIFY-SITE.netlify.app/membership</loc></url>
+<url><loc>https://YOUR-NETLIFY-SITE.netlify.app/news</loc></url>
+<url><loc>https://YOUR-NETLIFY-SITE.netlify.app/gallery</loc></url>
+<url><loc>https://YOUR-NETLIFY-SITE.netlify.app/donations</loc></url>
+<url><loc>https://YOUR-NETLIFY-SITE.netlify.app/portal</loc></url>
+<url><loc>https://YOUR-NETLIFY-SITE.netlify.app/downloads</loc></url>
+<url><loc>https://YOUR-NETLIFY-SITE.netlify.app/contact</loc></url>
+</urlset>
