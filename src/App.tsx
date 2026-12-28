@@ -153,9 +153,7 @@ function Culture() {
 
           <h2>Music at the centre of celebration.</h2>
           <p>
-            Kambari cultural expressions include Azagunu dance,
-            Ganga drumming and performances associated with
-            Ugunu festival.
+            The Kambari Language Project documents Azagunu dance in its festival photography. Research by Mansur and Yusuf Wara records Ganga drumming and a lead vocalist in one account of Ugunu festival dance.
           </p>
 
           <p className="note">
