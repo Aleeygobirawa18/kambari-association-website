@@ -156,10 +156,7 @@ function Culture() {
             The Kambari Language Project documents Azagunu dance in its festival photography. Research by Mansur and Yusuf Wara records Ganga drumming and a lead vocalist in one account of Ugunu festival dance.
           </p>
 
-          <p className="note">
-            Cultural descriptions and spellings should be reviewed
-            by the association before publication.
-          </p>
+      
 
           <h2>Academic research and cultural preservation.</h2>
           <p>
