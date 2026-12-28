@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 import ExecutivesManager from './ExecutivesManager'
 import GalleryManager from './GalleryManager'
+import MembershipManager from './MembershipManager'
 import NewsManager from './NewsManager'
 import EventsManager from './src/EventsManager'
 import HomepageManager from './HomepageManager'
@@ -88,6 +89,9 @@ export default function AdminDashboard() {
       <hr />
 
       <GalleryManager />
+      <hr />
+
+      <MembershipManager />
       <hr />
 
       <NewsManager />

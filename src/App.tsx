@@ -317,25 +317,32 @@ function Leadership() {
 function FormField({label,name,type='text',required=true}:{label:string,name:string,type?:string,required?:boolean}){return <label className="field">{label}<input name={name} type={type} required={required} autoComplete={name==='email'?'email':'on'}/></label>}
 function NetlifyForm({name,children}:{name:string,children:React.ReactNode}){const [status,setStatus]=useState('');async function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();const f=e.currentTarget;setStatus('Sending…');const data=new URLSearchParams(new FormData(f) as any);data.set('form-name',name);try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data.toString()});if(!r.ok)throw Error();f.reset();setStatus('Thank you. Your submission has been received by the website.')}catch{setStatus('We could not submit your message. Please try again or email the chapter.')}}return <form className="form" name={name} method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={submit}><input type="hidden" name="form-name" value={name}/><p className="hidden"><label>Leave blank<input name="bot-field"/></label></p>{children}<button className="btn gold" disabled={status==='Sending…'}>{status==='Sending…'?'Sending…':name==='membership'?'Send membership application':'Send enquiry'} <ArrowUpRight/></button>{status&&<p role="status" className="status">{status}</p>}</form>}
 
+
 function Membership() {
-  const members = [
-    {
-      image: "/images/member.jpeg",
-      caption: "Community Member",
-    },
-    {
-      image: "/images/member-2.jpeg",
-      caption: "Community Member",
-    },
-    {
-      image: "/images/member-3.jpg",
-      caption: "Community Member",
-    },
-    {
-      image: "/images/member-4.jpg",
-      caption: "Community Member",
-    },
-  ];
+  const [members, setMembers] = useState<any[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    async function loadMembershipPhotos() {
+      const { data, error } = await supabase
+        .from('membership_photos')
+        .select('id, caption, image_url, display_order')
+        .eq('is_published', true)
+        .order('display_order', { ascending: true })
+
+      if (error) {
+        console.error('Membership photos loading error:', error)
+        setError(error.message)
+      } else {
+        setMembers(data || [])
+      }
+
+      setLoading(false)
+    }
+
+    loadMembershipPhotos()
+  }, [])
 
   return (
     <>
@@ -353,18 +360,32 @@ function Membership() {
             a strong and united community.
           </p>
 
-          <div className="gallery">
-            {members.map((member, index) => (
-              <div key={member.image} className="gallery-item">
-                <img
-                  src={member.image}
-                  alt={member.caption}
-                  loading="lazy"
-                />
-                <b>{member.caption} {index + 1}</b>
-              </div>
-            ))}
-          </div>
+          {loading && <p>Loading membership photos...</p>}
+
+          {error && (
+            <p style={{ color: 'red' }}>
+              Unable to load membership photos: {error}
+            </p>
+          )}
+
+          {!loading && !error && members.length === 0 && (
+            <p>No membership photos have been published yet.</p>
+          )}
+
+          {!loading && !error && members.length > 0 && (
+            <div className="gallery">
+              {members.map((member) => (
+                <div key={member.id} className="gallery-item">
+                  <img
+                    src={member.image_url}
+                    alt={member.caption}
+                    loading="lazy"
+                  />
+                  <b>{member.caption}</b>
+                </div>
+              ))}
+            </div>
+          )}
 
           <div className="narrow">
             <h2>Join the chapter</h2>
@@ -388,10 +409,14 @@ function Membership() {
                 <h3>How to apply</h3>
                 <ol>
                   <li>Send your details using the form.</li>
-                  <li>The chapter will contact you about eligibility
-                    and any further information it needs.</li>
-                  <li>The chapter will confirm its decision and explain
-                    the next steps for approved members.</li>
+                  <li>
+                    The chapter will contact you about eligibility
+                    and any further information it needs.
+                  </li>
+                  <li>
+                    The chapter will confirm its decision and explain
+                    the next steps for approved members.
+                  </li>
                 </ol>
               </article>
             </div>
@@ -440,10 +465,8 @@ function Membership() {
         </div>
       </section>
     </>
-  );
+  )
 }
-
-
 
 
 function Gallery() {
